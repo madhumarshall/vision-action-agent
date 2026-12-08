@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vision Action Agent</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">LOCAL ONE-FRAME VISION • NO FRAME STORAGE • APPROVAL-GATED ACTIONS</p>
+      <h1>Vision Action Agent</h1>
+      <p>Camera access starts only after you select the button. Frames are analyzed locally and never saved by default.</p>
+    </div>
+    <span id="camera-state" class="pill">Camera off</span>
+  </header>
+  <main>
+    <section class="camera-card">
+      <div class="camera-frame">
+        <video id="video" autoplay playsinline muted hidden></video>
+        <canvas id="canvas" hidden></canvas>
+        <div id="placeholder">Camera preview will appear only after permission.</div>
+      </div>
+      <div class="controls">
+        <button id="start-camera" class="primary">Grant camera access and preview</button>
+        <button id="stop-camera" disabled>Stop camera</button>
+        <button id="capture" disabled>Capture and analyze one frame</button>
+      </div>
+      <label>Prompt
+        <textarea id="prompt">What objects are in front of me? Give names, confidence, and approximate position.</textarea>
+      </label>
+    </section>
+    <section class="results">
+      <div class="result-head"><h2>Scene result</h2><span id="status">Waiting for a one-frame request.</span></div>
+      <p id="summary"></p>
+      <div id="objects" class="objects"></div>
+      <div id="notes" class="notes"></div>
+      <section class="actions">
+        <h3>Configured device actions</h3>
+        <p>Actions are inactive by default. Physical/robot actions are blocked by the MVP. Review `config/actions.json` before enabling any integration.</p>
+        <div id="action-list"></div>
+      </section>
+    </section>
+  </main>
+  <div id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

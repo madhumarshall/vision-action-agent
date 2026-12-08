@@ -1,0 +1,19 @@
+{
+  "actions": {
+    "notify-local-app": {
+      "active": false,
+      "type": "http",
+      "url": "http://127.0.0.1:9000/notify",
+      "method": "POST",
+      "timeout": 10,
+      "payload": {
+        "source": "vision-agent"
+      }
+    },
+    "robot-arm-example": {
+      "active": false,
+      "type": "robot",
+      "url": "http://127.0.0.1:9001/robot"
+    }
+  }
+}
