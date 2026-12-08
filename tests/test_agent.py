@@ -109,6 +109,12 @@ class VisionAgentTests(unittest.TestCase):
             server.server_close()
             thread.join(timeout=5)
 
+    def test_one_command_launchers_exist_and_are_portable(self) -> None:
+        for name in ("runManually.py", "runManuallyUi.py", "runManuallyUi.sh", "runManuallyUi.cmd"):
+            self.assertTrue((ROOT / name).is_file(), name)
+        self.assertIn("#!/usr/bin/env bash", (ROOT / "runManuallyUi.sh").read_text())
+        self.assertIn("runManually.py", (ROOT / "runManuallyUi.py").read_text())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -18,31 +18,47 @@ this local process, and does not save the image.
 - Dry-run validation and explicit approval
 - Physical/destructive action categories are blocked by the MVP
 
-## Install
+## One-command start
 
-Python 3.11+:
+The launcher automatically creates `.venv`, installs this project and starts the
+app. You do not need to activate a virtual environment.
+
+Windows:
 
 ```powershell
 cd C:\Agents\VisionActionAgent
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e .
+runManuallyUi.cmd
+```
+
+Git Bash:
+
+```bash
+cd /c/Agents/VisionActionAgent
+./runManuallyUi.sh
 ```
 
 Ubuntu/WSL:
 
 ```bash
 cd /mnt/c/Agents/VisionActionAgent
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e .
+./runManuallyUi.sh
 ```
 
+If a copied filesystem removed executable permission:
+
+```bash
+bash ./runManuallyUi.sh
+```
+
+Python 3.11+ is the only prerequisite. The first run may install OpenCV,
+Ultralytics and the local model dependencies from the package registry.
+
 The first real model use downloads the selected Ultralytics model if it is not
-already in the local cache. To keep setup explicit, preload it:
+already in the local cache. The UI launcher does not open the camera while
+installing. To preload before opening the UI:
 
 ```powershell
-python -m vision_agent preload
+python runManually.py preload
 # Windows wrapper:
 run.cmd preload
 # Git Bash/Ubuntu:
@@ -54,11 +70,9 @@ You can instead place an approved YOLO `.pt` model in `models/`.
 ## Browser
 
 ```powershell
-python -m vision_agent web
-# Windows:
-run.cmd web
+runManuallyUi.cmd
 # Git Bash/Ubuntu:
-./run.sh web
+./runManuallyUi.sh
 ```
 
 Then:
@@ -70,7 +84,9 @@ Then:
 5. Select **Stop camera** when finished.
 
 The server is bound to `127.0.0.1` and does not expose the camera outside the
-local machine.
+local machine. This is a live local application, not a static mockup, and it
+does not require Copilot CLI. The browser prompt is where you enter the visual
+question; approved model/detector processing happens in the local Python app.
 
 ## CLI with an existing image
 
